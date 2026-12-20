@@ -1,535 +1,64 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Astra — AI Video Signal Analyzer</title>
-
-<meta name="description" content="Review voice pitch, facial movement, pauses and changes in video recordings using Astra's signal analysis dashboard.">
-
-<style>
-:root {
-  --bg: #080b13;
-  --panel: #111725;
-  --border: #26344b;
-  --cyan: #00e5ff;
-  --purple: #986cff;
-  --text: #f5f7ff;
-  --muted: #96a5bc;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 22px 5%;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 4px;
-  color: var(--cyan);
-}
-
-.badge {
-  background: #00e5ff15;
-  color: var(--cyan);
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 45px 5%;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-h1 {
-  font-size: clamp(35px, 7vw, 70px);
-  line-height: 1.05;
-  margin: 20px 0;
-}
-
-.gradient {
-  background: linear-gradient(
-    90deg, var(--cyan), var(--purple)
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-p {
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.dashboard {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 18px;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px;
-  min-width: 0;
-}
-
-.upload {
-  border: 2px dashed #39516f;
-  border-radius: 15px;
-  padding: 45px 15px;
-  text-align: center;
-  background: #080d18;
-}
-
-.upload:hover {
-  border-color: var(--cyan);
-}
-
-button, .button {
-  display: inline-block;
-  background: linear-gradient(
-    120deg, var(--cyan), #7a8bff
-  );
-  border: 0;
-  border-radius: 10px;
-  color: #080b13;
-  padding: 14px 20px;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  margin: 6px 0;
-}
-
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.secondary {
-  background: #202b40;
-  color: white;
-}
-
-video {
-  width: 100%;
-  max-height: 480px;
-  background: #000;
-  border-radius: 12px;
-  margin-top: 18px;
-}
-
-.metric {
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
-}
-
-.metric:last-child {
-  border: 0;
-}
-
-.metric span {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.metric strong {
-  display: block;
-  font-size: 25px;
-  margin-top: 7px;
-  color: var(--cyan);
-}
-
-.timeline {
-  margin-top: 20px;
-}
-
-.event {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  padding: 14px 0;
-}
-
-.timestamp {
-  color: var(--cyan);
-  min-width: 60px;
-  font-weight: bold;
-}
-
-.notice {
-  background: #18243b;
-  border-radius: 10px;
-  padding: 13px;
-  font-size: 13px;
-  color: #c0cce0;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-  font-size: 13px;
-}
-
-[hidden] { display: none !important; }
-
-@media (max-width: 760px) {
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
-
-  main {
-    padding: 25px 4%;
-  }
-
-  .panel {
-    padding: 17px;
-  }
-
-  button, .button {
-    width: 100%;
-    text-align: center;
-  }
-}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151c"><meta name="description" content="Astra Signals turns video and audio into a timestamped, measurable review. Preview a sample, unlock an individual report, and export the evidence.">
+<title>Astra Signals — Video review, with perspective.</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script><script src="app.js" defer></script>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">ASTRA</div>
-  <span class="badge">SIGNAL ANALYSIS</span>
-</header>
-
-<main>
-
-<section class="hero">
-
-  <h1>
-    See beyond<br>
-    <span class="gradient">the words.</span>
-  </h1>
-
-  <p>
-    Explore facial movement, voice changes,
-    pauses and moments worth reviewing.
-  </p>
-
-</section>
-
-<div class="dashboard">
-
-  <section class="panel">
-
-    <h2>Video workspace</h2>
-
-    <div class="upload">
-
-      <h3>Upload your video</h3>
-
-      <p>Choose a short video for local playback.</p>
-
-      <input
-        type="file"
-        id="videoInput"
-        accept="video/*"
-        hidden
-      >
-
-      <label for="videoInput" class="button">
-        Select video
-      </label>
-
-      <p id="fileName">No video selected</p>
-
-    </div>
-
-    <video id="videoPreview" controls hidden></video>
-
-    <button id="analyzeButton" disabled>
-      Analyze video
-    </button>
-
-    <button class="secondary" id="demoButton">
-      View sample report
-    </button>
-
-    <p id="status" role="status" class="notice">
-      Local preview is available.
-      Analysis requires a connected Python API.
-    </p>
-
-  </section>
-
-  <section class="panel">
-
-    <h2>Signal measurements</h2>
-
-    <span id="reportLabel" class="badge">
-      NO ANALYSIS
-    </span>
-
-    <div class="metric">
-      <span>Voice volume change</span>
-      <strong id="volume">—</strong>
-    </div>
-
-    <div class="metric">
-      <span>Voice pitch</span>
-      <strong id="pitch">—</strong>
-    </div>
-
-    <div class="metric">
-      <span>Quiet intervals</span>
-      <strong id="pauses">—</strong>
-    </div>
-
-    <div class="metric">
-      <span>Notable facial movement</span>
-      <strong id="movement">—</strong>
-    </div>
-
-    <div class="metric">
-      <span>Moments identified for review</span>
-      <strong id="signals">—</strong>
-    </div>
-
-  </section>
-
+<a class="skip" href="#workspace">Skip to workspace</a>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#home" aria-label="Astra Signals home"><span class="brand-mark"><i></i><i></i><i></i></span><span>astra<span class="brand-dot">.</span><small>SIGNALS</small></span></a>
+<nav aria-label="Main navigation">
+<a href="#workspace" class="nav-link active"><span class="nav-icon">◫</span>Workspace</a>
+<a href="#report" class="nav-link"><span class="nav-icon">▥</span>Signal report</a>
+<a href="#pricing" class="nav-link"><span class="nav-icon">◇</span>Pricing</a>
+<a href="#method" class="nav-link"><span class="nav-icon">◎</span>Method & limits</a>
+</nav>
+<div class="sidebar-bottom"><div class="server-status"><span id="apiDot" class="dot"></span><span id="apiStatus">Checking availability</span></div><p>Your report is private to this browser's access key.</p></div>
+</aside>
+<main id="home">
+<header class="topbar"><div><span class="mobile-brand">astra<span class="brand-dot">.</span></span><span class="crumb">Workspace <span>/</span> New review</span></div><a class="button ghost small" href="#pricing">One report · No subscription</a></header>
+<div class="content">
+<section class="intro"><div><div class="tag"><span class="dot violet"></span> VIDEO + AUDIO REVIEW</div><h1>See what <em>changed.</em></h1><p>Turn a short recording into an interactive timeline of visible motion, audio changes, estimated pitch and quiet intervals.</p></div><div class="intro-aside"><span class="cap">REVIEW RESOLUTION</span><strong>100<span> ms</span></strong><p>10 measurements per second</p></div></section>
+<section class="grid" id="workspace" aria-label="Video analysis workspace">
+<article class="panel video-panel">
+<div class="panel-head"><div><h2>Video workspace</h2><p>One recording. A closer look.</p></div><span id="sourceBadge" class="pill">NO VIDEO</span></div>
+<div class="video-frame" id="dropZone">
+<div id="empty"><div class="upload-icon" aria-hidden="true">↑</div><h3>Drop a video to begin</h3><p>MP4 · MOV · WebM · up to 60 sec / 25 MB</p><label for="file" class="button primary">Choose a video <span>↗</span></label><input id="file" type="file" accept="video/*,.mkv,.avi,.m4v" class="sr-only"><button class="text-link" id="sample">Explore sample report →</button></div>
+<video id="video" controls playsinline hidden preload="metadata"></video>
 </div>
-
-<section class="panel timeline">
-
-  <h2>Analysis timeline</h2>
-
-  <div id="events">
-    <p>Load the sample report to explore the timeline.</p>
-  </div>
-
-  <button
-    id="downloadReport"
-    class="secondary"
-    disabled
-  >
-    Download sample report
-  </button>
-
+<div class="file-info"><span id="fileName">No recording selected</span><div><button class="text-link" id="remove" hidden>Remove</button> <button class="text-link" id="newReview" hidden>New review</button></div></div>
+<div class="consent"><label for="consent"><input type="checkbox" id="consent"> I have permission to process this recording and understand signal changes cannot establish dishonesty.</label></div>
+<div class="workflow"><button id="prepare" class="button primary" disabled>Prepare my report <span>→</span></button><button id="checkout" class="button pay" disabled>Unlock report with Stripe <span>↗</span></button></div>
+<p id="status" class="status-message" role="status" aria-live="polite">Choose a video, or explore a measured synthetic sample.</p>
+<div id="recovery" class="recovery" hidden><strong>Resume your previous report</strong><p>Use the private report key saved in this browser.</p><button id="resume" class="button ghost">Restore report</button><button id="forget" class="text-link">Forget locally</button></div>
+</article>
+<article class="panel metrics-panel">
+<div class="panel-head"><div><h2>Signal overview</h2><p id="reportLabel">Waiting for report</p></div><span class="mini-dot">◉</span></div>
+<div class="metric"><div><span class="label">Analysis duration</span><strong id="duration">—</strong></div><span class="metric-icon">◷</span></div>
+<div class="metric"><div><span class="label">Peak sound level</span><strong id="level">—</strong></div><span class="metric-icon blue">≋</span></div>
+<div class="metric"><div><span class="label">Estimated audio periodicity</span><strong id="pitch">—</strong></div><span class="metric-icon purple">∿</span></div>
+<div class="metric"><div><span class="label">Quiet intervals</span><strong id="quiet">—</strong></div><span class="metric-icon green">Ⅱ</span></div>
+<div class="metric last"><div><span class="label">Moments for review</span><strong id="moments">—</strong></div><span class="metric-icon amber">⌁</span></div>
+<div class="micro"><span class="dot"></span><p>Measurements are descriptive, not a truth score. Unknown values remain blank.</p></div>
+</article>
 </section>
-
-<section class="panel timeline">
-
-  <h2>How Astra analyzes video</h2>
-
-  <p>
-    The Python analysis engine uses FFmpeg
-    and OpenCV to measure audio and visual changes.
-    Results identify moments for human review,
-    not whether a person is telling the truth.
-  </p>
-
-  <div class="notice">
-    Facial movements, voice changes and pauses
-    do not establish deception. Do not use these
-    measurements as proof of dishonesty.
-  </div>
-
+<section id="report" class="panel timeline">
+<div class="panel-head"><div><h2>Signal timeline</h2><p>Explore synchronized measurements. Tap to seek your video.</p></div><span id="chartBadge" class="pill">NO DATA</span></div>
+<div class="legend" aria-label="Chart legend"><span><i class="swatch aqua"></i> Picture change</span><span><i class="swatch lavender"></i> Audio level</span><span><i class="swatch gold"></i> Estimated pitch</span></div>
+<div class="chart-shell"><canvas id="chart" tabindex="0" aria-label="Timeline chart. When data is loaded, use arrow keys or click to scrub."></canvas><div id="chartEmpty" class="chart-empty">Your measurements will appear here.</div></div>
+<div class="scrub"><label for="seek">Review timestamp</label><input type="range" id="seek" min="0" max="0" value="0" step=".1" disabled><output id="time">00:00.0</output></div>
+<div class="readouts" id="readouts"><span>Picture change <strong>—</strong></span><span>Audio level <strong>—</strong></span><span>Estimated pitch <strong>—</strong></span></div>
 </section>
-
-</main>
-
-<footer>
-  ASTRA — Video Signal Analysis
-</footer>
-
-<script>
-
-const videoInput =
-  document.getElementById("videoInput");
-
-const preview =
-  document.getElementById("videoPreview");
-
-const status =
-  document.getElementById("status");
-
-let videoURL = null;
-let sampleLoaded = false;
-
-const sampleReport = {
-  type: "Synthetic demonstration",
-  actualUserAnalysis: false,
-  volumeChange: "+11.5 dB",
-  pitch: "Not measured",
-  quietIntervals: 2,
-  facialMovement: "Lower face region change",
-  reviewMoments: 3,
-  events: [
-    {
-      time: "0.0–0.5s",
-      description: "Quiet opening interval"
-    },
-    {
-      time: "3.0–3.1s",
-      description: "Volume rise and visual change"
-    },
-    {
-      time: "4.2–5.0s",
-      description: "Quiet closing interval"
-    }
-  ]
-};
-
-function clearReport() {
-  sampleLoaded = false;
-
-  document.getElementById("reportLabel")
-    .textContent = "NO ANALYSIS";
-
-  ["volume", "pitch", "pauses",
-   "movement", "signals"].forEach(id => {
-    document.getElementById(id).textContent = "—";
-  });
-
-  document.getElementById("events").textContent =
-    "No analysis has been performed.";
-
-  document.getElementById("downloadReport")
-    .disabled = true;
-}
-
-videoInput.addEventListener("change", () => {
-
-  const file = videoInput.files[0];
-
-  if (!file) return;
-
-  if (videoURL) {
-    URL.revokeObjectURL(videoURL);
-  }
-
-  clearReport();
-
-  videoURL = URL.createObjectURL(file);
-
-  preview.src = videoURL;
-  preview.hidden = false;
-
-  document.getElementById("fileName")
-    .textContent = file.name;
-
-  status.textContent =
-    "Video ready for local playback. " +
-    "No video has been sent to a server.";
-
-});
-
-document.getElementById("demoButton")
-  .addEventListener("click", () => {
-
-    sampleLoaded = true;
-
-    document.getElementById("reportLabel")
-      .textContent = "SYNTHETIC SAMPLE";
-
-    document.getElementById("volume")
-      .textContent = sampleReport.volumeChange;
-
-    document.getElementById("pitch")
-      .textContent = sampleReport.pitch;
-
-    document.getElementById("pauses")
-      .textContent = sampleReport.quietIntervals;
-
-    document.getElementById("movement")
-      .textContent = sampleReport.facialMovement;
-
-    document.getElementById("signals")
-      .textContent = sampleReport.reviewMoments;
-
-    const events =
-      document.getElementById("events");
-
-    events.replaceChildren();
-
-    sampleReport.events.forEach(item => {
-
-      const row = document.createElement("div");
-      row.className = "event";
-
-      const time = document.createElement("span");
-      time.className = "timestamp";
-      time.textContent = item.time;
-
-      const description =
-        document.createElement("span");
-
-      description.textContent = item.description;
-
-      row.append(time, description);
-      events.appendChild(row);
-
-    });
-
-    status.textContent =
-      "Showing a synthetic sample report. " +
-      "These measurements do not describe " +
-      "your uploaded video.";
-
-    document.getElementById("downloadReport")
-      .disabled = false;
-
-});
-
-document.getElementById("downloadReport")
-  .addEventListener("click", () => {
-
-    if (!sampleLoaded) return;
-
-    const blob = new Blob(
-      [JSON.stringify(sampleReport, null, 2)],
-      { type: "application/json" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "astra-sample-report.json";
-    link.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-
-});
-
-</script>
-
-</body>
-</html>
+<section class="grid lower">
+<article class="panel"><div class="panel-head"><div><h2>Moments worth replaying</h2><p>Contextual markers, not accusations.</p></div></div><div id="events" class="events"><p class="muted">No measured moments to display.</p></div><h3 class="quiet-title">Quiet intervals</h3><div id="quietEvents" class="events"><p class="muted">No report loaded.</p></div></article>
+<article class="panel pricing" id="pricing"><div class="tag"><span class="dot violet"></span> PAY AS YOU GO</div><h2>One analysis.</h2><div class="price" id="price">$2.99<span> / report</span></div><p id="priceNote">Suggested launch price. Actual price set by the operator in Stripe.</p><ul><li>Full signal overview and synchronized timeline</li><li>Timestamped review moments and quiet intervals</li><li>Download a JSON report and CSV timeline</li><li>No subscription or automatic renewal</li></ul><div class="workflow"><button class="button ghost" id="json" disabled>Download JSON</button><button class="button ghost" id="csv" disabled>Download CSV</button></div><div class="secure">▣ &nbsp; Secure Stripe-hosted checkout when configured</div></article>
+</section>
+<section class="panel method" id="method"><h2>Evidence first. Interpretation second.</h2><div class="method-grid"><div><h3>01 · Picture change</h3><p>Frame-to-frame grayscale change may include camera movement, lighting, edits or subject motion. It is not face recognition.</p></div><div><h3>02 · Sound</h3><p>Audio level and estimated periodicity describe the recording, not the speaker's character, emotion or truthfulness.</p></div><div><h3>03 · Privacy & access</h3><p>Uploaded video is temporarily processed and deleted. Your locked report remains on the server for up to 24 hours after creation; download it before expiry. Payment details are handled by Stripe.</p></div></div><p class="limit">Do not use this tool for employment screening, legal decisions, diagnosis, or judgments of honesty. For a dispute or missing report, contact the seller using the contact details shown on your Stripe receipt.</p></section>
+<footer><span>astra<span class="brand-dot">.</span> SIGNALS</span><span>Independent video measurement · No affiliation with OpenAI</span></footer>
+</div></main></div>
+</body></html>
